@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Mystery Flower Quiz 🌸</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  background: linear-gradient(135deg, #ffd6e8, #e0c3fc);
+  font-family: 'Comic Sans MS', cursive;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  overflow: hidden;
+}
+
+.container {
+  text-align: center;
+  width: 90%;
+}
+
+h1 {
+  color: #ff2f92;
+}
+
+.flowers {
+  display: flex;
+  gap: 20px;
+  justify-content: center;
+  margin-top: 20px;
+}
+
+.flower {
+  width: 90px;
+  height: 90px;
+  background: radial-gradient(circle, #ffb6c1, #ff69b4);
+  border-radius: 50%;
+  cursor: pointer;
+  animation: glow 2s infinite;
+  position: relative;
+}
+
+.flower::after {
+  content: "🌸";
+  font-size: 40px;
+  position: absolute;
+  top: 22px;
+  left: 25px;
+}
+
+@keyframes glow {
+  0% { box-shadow: 0 0 10px pink; }
+  50% { box-shadow: 0 0 25px hotpink; }
+  100% { box-shadow: 0 0 10px pink; }
+}
+
+.quiz, .result {
+  display: none;
+  background: #fff;
+  padding: 20px;
+  border-radius: 15px;
+  margin-top: 20px;
+  animation: pop 0.5s ease;
+}
+
+@keyframes pop {
+  from { transform: scale(0); }
+  to { transform: scale(1); }
+}
+
+.option {
+  margin: 8px 0;
+  padding: 10px;
+  background: #ffecf4;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.option:hover {
+  background: #ffc1dc;
+}
+
+.emoji {
+  position: absolute;
+  font-size: 24px;
+  animation: floatUp 4s linear infinite;
+}
+
+@keyframes floatUp {
+  from { bottom: -20px; opacity: 1; }
+  to { bottom: 100%; opacity: 0; }
+}
+
+button {
+  margin-top: 10px;
+  padding: 6px 14px;
+  border: none;
+  border-radius: 20px;
+  background: #ff4081;
+  color: white;
+  cursor: pointer;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Tamil Romantic Song -->
+<audio id="music" autoplay loop>
+  <!-- NOTE: Autoplay works best after user interaction -->
+  <source src="https://cdn.pixabay.com/audio/2023/03/27/audio_64b7df2a5f.mp3" type="audio/mpeg">
+</audio>
+
+<div class="container">
+  <h1>Valentine Mystery Flower 🌸😏</h1>
+  <p>Choose a flower & answer the quiz</p>
+
+  <div class="flowers">
+    <div class="flower" onclick="openQuiz(1)"></div>
+    <div class="flower" onclick="openQuiz(2)"></div>
+    <div class="flower" onclick="openQuiz(3)"></div>
+  </div>
+
+  <div id="quiz" class="quiz"></div>
+  <div id="result" class="result"></div>
+
+  <button onclick="toggleMusic()">🔊 Music</button>
+</div>
+
+<script>
+function openQuiz(num) {
+  document.getElementById("quiz").style.display = "block";
+  document.getElementById("result").style.display = "none";
+
+  let quizText = `
+    <h3>Question for Lokesh 😜</h3>
+    <p>Who owns your heart completely?</p>
+    <div class="option" onclick="wrong()">My phone 📱</div>
+    <div class="option" onclick="wrong()">Food 🍕</div>
+    <div class="option" onclick="correct()">Kirthiga 💖</div>
+    <div class="option" onclick="wrong()">Sleep 😴</div>
+  `;
+
+  document.getElementById("quiz").innerHTML = quizText;
+}
+
+function correct() {
+  showResult(`
+    <h3>Correct 😍🎉</h3>
+    <p>
+    You chose wisely!<br>
+    Lokesh ❤️ Kirthiga forever 🌸<br>
+    Bonus reward: Extra love & unlimited hugs 😆
+    </p>
+  `);
+}
+
+function wrong() {
+  showResult(`
+    <h3>Wrong Answer 😂</h3>
+    <p>
+    Hehehe 😆<br>
+    Try again next Valentine 💕<br>
+    Kirthiga is watching 👀🌸
+    </p>
+  `);
+}
+
+function showResult(text) {
+  document.getElementById("quiz").style.display = "none";
+  const result = document.getElementById("result");
+  result.innerHTML = text;
+  result.style.display = "block";
+  spawnEmojis();
+}
+
+function spawnEmojis() {
+  const emojis = ["😂","💖","🤭","😲","🌸"];
+  for (let i = 0; i < 12; i++) {
+    const span = document.createElement("span");
+    span.className = "emoji";
+    span.textContent = emojis[Math.floor(Math.random()*emojis.length)];
+    span.style.left = Math.random()*100 + "%";
+    span.style.animationDuration = (2 + Math.random()*3) + "s";
+    document.body.appendChild(span);
+    setTimeout(() => span.remove(), 4000);
+  }
+}
+
+function toggleMusic() {
+  const music = document.getElementById("music");
+  music.paused ? music.play() : music.pause();
+}
+</script>
+
+</body>
+</html>
